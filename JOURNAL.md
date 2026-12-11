@@ -11,24 +11,23 @@ total_time: "12h"
 
 ## hour 1
 start making pcb naming net parts the most thing that take time for me that i need to decide the name 
-![](https://fabricate.hackclub-assets.com/b2c7f822a3d0d2ad49128d10d3c89433dc827b2718f67693abd13ac201447c50/image-png/image.png)
+<img width="1130" height="817" alt="image" src="https://github.com/user-attachments/assets/fba943e8-88f6-49dc-bfdb-075d4d5d6005" />
 ---
 ## hour 2
 making more parts and connect net and gnds to them deciding which one i should connect with taked the most time
-![](https://fabricate.hackclub-assets.com/30bd7df492a5157ed3824d5bd2c80eb837c34bf92c32571c92582e78a20c6ba4/image-png/image.png)
+<img width="1065" height="569" alt="image" src="https://github.com/user-attachments/assets/d213f749-15c3-476d-bc2d-b28813c1e98c" />
 ---
 ## hour 3
 adding some parts and connecting them
-![](https://fabricate.hackclub-assets.com/2703575ca19ad16a25414d03b1d5c70345b822ae09e1f15378fc88e63decb1a0/image-png/image.png)
+<img width="1002" height="487" alt="image" src="https://github.com/user-attachments/assets/4f495eb3-48e1-44c1-a3d5-2ed725fb50c0" />
 ---
 ## hour 4
 adding some more parts
-![](https://fabricate.hackclub-assets.com/d996bd9852611922e6eb74eae71d5e35cf320889303c3fa6287c10dbb2e23340/image-png/image.png)
+<img width="1002" height="487" alt="image" src="https://github.com/user-attachments/assets/7612d5e9-28bb-4b54-88d6-826086cb23ae" />
 ---
 ## hour 5 
 some changes and making it 3d
-![](https://fabricate.hackclub-assets.com/f84a6911f4f0aa35c34c7c1f565322a981057769e7639e10d5a067d2d4a69238/image-png/image.png)
-
+<img width="1053" height="797" alt="image" src="https://github.com/user-attachments/assets/f3956daf-d8f9-463f-93ed-10b7836be2cf" />
 **Total time spent: 5h**
 
 # December 10, 2026 (entry 2): whats the time and shiping it
@@ -36,14 +35,13 @@ some changes and making it 3d
 
 ## hour 6
 i made some part to the buttons oled screen ... for the time made a place for last parts
-![](https://fabricate.hackclub-assets.com/7b68f4d309fb06e0c2b8fb2d44462d5dde0ebee65129aa9fc9bc65d65ae9038d/image-png/image.png)
+<img width="1154" height="679" alt="image" src="https://github.com/user-attachments/assets/516239a1-dc64-47e7-9032-58e71bb07544" />
 ---
 ## hour 7
 i made it 3d and exported it
-![](https://fabricate.hackclub-assets.com/e541a92b602641c9a98281bb0174d44ef1abe0959c7a8868bd48618ab6b1900e/image-png/image.png)
+<img width="1144" height="796" alt="image" src="https://github.com/user-attachments/assets/181854cc-f25f-45ca-9fd2-8ab5b02fa096" />
 ---
 ## hour 8-12
 i made the repo and puted it in it and wirte the code
-![](https://fabricate.hackclub-assets.com/58fd01251d95044c22200dad10aa80e9b9a402966f3cb11df66f03d46d28e0b2/image-png/image.png)
-
+<img width="1363" height="380" alt="image" src="https://github.com/user-attachments/assets/e2095731-12d1-4328-8e1a-a5bde0d604b1" />
 **Total time spent: 7h**
