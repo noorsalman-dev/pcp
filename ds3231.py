@@ -1,13 +1,9 @@
-# Author: Peter Hinch
-# Copyright Peter Hinch 2023 Released under the MIT license.
-
-
 import time
 import machine
 
 _ADDR = const(104)
 
-EVERY_SECOND = 0x0F  # Exported flags
+EVERY_SECOND = 0x0F  
 EVERY_MINUTE = 0x0E
 EVERY_HOUR = 0x0C
 EVERY_DAY = 0x80
@@ -25,20 +21,20 @@ class Alarm:
     def __init__(self, device, n):
         self._device = device
         self._i2c = device.ds3231
-        self.alno = n  # Alarm no.
-        self.offs = 7 if self.alno == 1 else 0x0B  # Offset into address map
+        self.alno = n  
+        self.offs = 7 if self.alno == 1 else 0x0B  
         self.mask = 0
 
-    def _reg(self, offs : int, buf = bytearray(1)) -> int:  # Read a register
+    def _reg(self, offs : int, buf = bytearray(1)) -> int:  
         self._i2c.readfrom_mem_into(_ADDR, offs, buf)
         return buf[0]
 
     def enable(self, run):
-        flags = self._reg(0x0E) | 4  # Disable square wave
+        flags = self._reg(0x0E) | 4  
         flags = (flags | self.alno) if run else (flags & ~self.alno & 0xFF)
         self._i2c.writeto_mem(_ADDR, 0x0E, flags.to_bytes(1, "little"))
 
-    def __call__(self):  # Return True if alarm is set
+    def __call__(self):  
         return bool(self._reg(0x0F) & self.alno)
 
     def clear(self):
@@ -50,7 +46,7 @@ class Alarm:
             raise ValueError("Invalid alarm specifier.")
         self.mask = when
         if when == EVERY_WEEK:
-            day += 1  # Setting a day of week
+            day += 1  
         self._device.set_time((0, 0, day, hr, min, sec, 0, 0), self)
         self.enable(True)
 
@@ -64,22 +60,19 @@ class DS3231:
             raise RuntimeError(f"DS3231 not found on I2C bus at {_ADDR}")
 
     def get_time(self, data=bytearray(7)):
-        def bcd2dec(bcd):  # Strip MSB
+        def bcd2dec(bcd): 
             return ((bcd & 0x70) >> 4) * 10 + (bcd & 0x0F)
 
         self.ds3231.readfrom_mem_into(_ADDR, 0, data)
         ss, mm, hh, wday, DD, MM, YY = [bcd2dec(x) for x in data]
         YY += 2000
-        # Time from DS3231 in time.localtime() format (less yday)
+
         result = YY, MM, DD, hh, mm, ss, wday - 1, 0
         return result
 
-    # Output time or alarm data to device
-    # args: tt A datetime tuple. If absent uses localtime.
-    # alarm: An Alarm instance or None if setting time
+
     def set_time(self, tt=None, alarm=None):
-        # Given BCD value return a binary byte. Modifier:
-        # Set MSB if any of bit(1..4) or bit 7 set, set b6 if mod[6]
+
         def gbyte(dec, mod=0):
             tens, units = divmod(dec, 10)
             n = (tens << 4) + units
@@ -89,21 +82,21 @@ class DS3231:
         YY, MM, mday, hh, mm, ss, wday, yday = time.localtime() if tt is None else tt
         mask = 0 if alarm is None else alarm.mask
         offs = 0 if alarm is None else alarm.offs
-        if alarm is None or alarm.alno == 1:  # Has a seconds register
+        if alarm is None or alarm.alno == 1:  
             self.ds3231.writeto_mem(_ADDR, offs, gbyte(ss, mask & 1))
             offs += 1
         self.ds3231.writeto_mem(_ADDR, offs, gbyte(mm, mask & 2))
         offs += 1
-        self.ds3231.writeto_mem(_ADDR, offs, gbyte(hh, mask & 4))  # Sets to 24hr mode
+        self.ds3231.writeto_mem(_ADDR, offs, gbyte(hh, mask & 4))  
         offs += 1
-        if alarm is not None:  # Setting an alarm - mask holds MS 2 bits
+        if alarm is not None: 
             self.ds3231.writeto_mem(_ADDR, offs, gbyte(mday, mask))
-        else:  # Setting time
-            self.ds3231.writeto_mem(_ADDR, offs, gbyte(wday + 1))  # 1 == Monday, 7 == Sunday
+        else:
+            self.ds3231.writeto_mem(_ADDR, offs, gbyte(wday + 1))  
             offs += 1
-            self.ds3231.writeto_mem(_ADDR, offs, gbyte(mday))  # Day of month
+            self.ds3231.writeto_mem(_ADDR, offs, gbyte(mday))  
             offs += 1
-            self.ds3231.writeto_mem(_ADDR, offs, gbyte(MM, 0x80))  # Century bit (>Y2K)
+            self.ds3231.writeto_mem(_ADDR, offs, gbyte(MM, 0x80)) 
             offs += 1
             self.ds3231.writeto_mem(_ADDR, offs, gbyte(YY - 2000))
 
@@ -116,7 +109,7 @@ class DS3231:
         i = t[0] << 8 | t[1]
         return twos_complement(i >> 6, 10) * 0.25
 
-    def __str__(self, buf=bytearray(0x13)):  # Debug dump of device registers
+    def __str__(self, buf=bytearray(0x13)):  
         self.ds3231.readfrom_mem_into(_ADDR, 0, buf)
         s = ""
         for n, v in enumerate(buf):
